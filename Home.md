@@ -1,5 +1,3 @@
-# Vossistant
-
 ## Starting development environment
 
 > To start the application normally
