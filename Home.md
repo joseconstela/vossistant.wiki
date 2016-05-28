@@ -13,6 +13,7 @@ The Standalone version can execute commands in your computer. This could allow V
 Read the following to know how to setup the development environment or check for more docs:
 
 * [Internal application flow](https://github.com/joseconstela/vossistant/wiki/Internal-application-flow)
+* [How to contribute](https://github.com/joseconstela/vossistant/wiki/How-can-I-contribute%3F)
 
 ----
 
