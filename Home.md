@@ -1,36 +1,41 @@
-## Starting development environment
+# Vossistant development
 
-> To start the application normally
+Vossistant can run in two different ways. As a web service (i.e. you can host vossistant in yourwebsite.com) or as a standalone application (i.e. run it locally in your computer, just for yourself).
 
-    meteor
+So, what are the Vossistant's diferrences between Web Service and Standalone? 
 
-> To start the application `electronized`
+The Standalone version can execute commands in your computer. This could allow Vossistant to turn off your computer when you say "Turn off the computer", ask skype to make calls, and so on. This is not possible in the web service version.
 
-    meteor --settings electrify-settings.json
+> At the moment, both versions needs to be run within a browser (tested on Chrome), as it's the only way to make voice recognition work (Google stopped voice recognition in embedded chromes). In future versions, this will be solved by using third party APIs.
 
-## Flow
+---- 
 
-1. The server builds a list of regex-ready commands based on [intentions](https://github.com/joseconstela/vossistant/blob/master/server/ai.js#L1) and [entities](https://github.com/joseconstela/vossistant/blob/master/server/ai.js#54), called ```intelligence```.
-2. User gives a command (it creates a mongo doc)
-3. If the user input matches an intelligence phrase, it calls [actions](https://github.com/joseconstela/vossistant/blob/master/server/actions.js) (if any) to create actions. See below.
-4. If the ```action``` returns ```text```, then ```text``` is saved within the user's original message mongo doc. (see the [chat collection schema](https://github.com/joseconstela/vossistant/blob/master/common/collections.js))
-5. ```actions``` can also contain ```commands``` as in the following example, that can be executed server-side and client-side. See [common/commands.js](https://github.com/joseconstela/vossistant/blob/master/common/commands.js)
+Read the following to know how to setup the development environment or check for more docs:
 
-Example of an action response:
+* [Internal application flow](https://github.com/joseconstela/vossistant/wiki/Internal-application-flow)
 
-    {
-        command: {
-          application: 'browser',            // Currently: 'browser' or 'meteor'
-          parameters: [url]                  // ie ['example.com/?q=', 'mysearch']
-        },
-        display: {                           // To display something on the user's screen
-          title: '',
-          link: '',
-          html: ''                           // Inline html to be shown
-        },
-        say: 'Ok, openning ' + provider,     // What the FE will "say"
-        text: 'Openning ' + url.join('')     // What will attached as the user's message reply
-    }
+----
 
+## Starting your development environment
 
-![Diagram flow](https://raw.githubusercontent.com/joseconstela/vossistant/master/private/flow.png)
+First of all, [install MeteorJS](https://www.meteor.com/install)
+
+If you are using OSX or Linux: 
+```
+curl https://install.meteor.com/ | sh
+```
+
+### To start as a web service
+```
+meteor
+```
+
+This will create a web server running in the port ```3000``` by default. If you want to customise such port, use ```meteor --port <YOURPORT>```
+
+### To start as standalone application
+
+```
+meteor --settings electrify-settings.json
+```
+
+> Vossistant is _standaloned_ with [electrify](https://atmospherejs.com/arboleya/electrify).
